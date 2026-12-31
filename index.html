@@ -351,11 +351,10 @@
       const rx = anchoLente * 0.54;
       const ry = altoLente * 0.62;
 
-      // Dos lentes con borde difuminado + suave paso en el puente central
-      const gradIzq = `radial-gradient(ellipse ${rx}px ${ry}px at ${cxIzq}px ${cy}px, #000 62%, rgba(0,0,0,0.45) 82%, transparent 100%)`;
-      const gradDer = `radial-gradient(ellipse ${rx}px ${ry}px at ${cxDer}px ${cy}px, #000 62%, rgba(0,0,0,0.45) 82%, transparent 100%)`;
-      const gradPuente = `radial-gradient(ellipse ${(puente + 24)}px ${ry * 0.45}px at ${centroX - rect.left}px ${cy}px, rgba(0,0,0,0.35) 0%, transparent 100%)`;
-
+// Enfoque continuo entre ambos lentes + bordes suaves (feathering)
+      const gradIzq = `radial-gradient(ellipse ${rx}px ${ry}px at ${cxIzq}px ${cy}px, #000 72%, rgba(0,0,0,0.55) 90%, transparent 100%)`;
+      const gradDer = `radial-gradient(ellipse ${rx}px ${ry}px at ${cxDer}px ${cy}px, #000 72%, rgba(0,0,0,0.55) 90%, transparent 100%)`;
+      const gradPuente = `radial-gradient(ellipse ${Math.max(puente * 1.4, 48)}px ${ry * 0.78}px at ${centroX - rect.left}px ${cy}px, #000 65%, rgba(0,0,0,0.5) 90%, transparent 100%)`;
       const maskValue = `${gradIzq}, ${gradDer}, ${gradPuente}`;
       nitidoCapa.style.maskImage = maskValue;
       nitidoCapa.style.webkitMaskImage = maskValue;
